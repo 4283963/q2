@@ -1,0 +1,59 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: biz-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:h2}
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+  datasource:
+    hikari:
+      pool-name: AquariumHikariPool
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+      validation-timeout: 5000
+  jpa:
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+aquarium:
+  queue-key: aq:sensor:queue
+  polling-interval-ms: 500
+  thresholds:
+    ph-min: 6.5
+    ph-max: 8.5
+    nh3n-max: 0.5
+    temp-min: 22.0
+    temp-max: 30.0
+
+logging:
+  level:
+    com.aquarium: DEBUG
+    com.zaxxer.hikari: INFO
